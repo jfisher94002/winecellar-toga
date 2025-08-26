@@ -1,0 +1,47 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+build/
+dist/
+
+# Briefcase build artifacts
+app/build/
+app/dist/
+app/*.app
+app/*.dmg
+app/*.msi
+app/*.appx
+app/logs/
+app/src/*.dist-info/
+
+# Extra app files (keep only main app.py)
+app/src/winecellar/app-*.py
+app/src/winecellar/app_*.py
+
+# macOS
+.DS_Store
+
+# Node/CDK
+cdk.out/
+cdk.context.json
+
+# Database files (optional - comment out if you want to include sample data)
+app/src/winecellar/data/*.db
+app/src/winecellar/data/*.sqlite
+app/src/winecellar/data/*.sqlite3
+
+# Documentation (exclude README.md)
+*.md
+!README.md
+
+# AWS CDK/Infrastructure (not needed for wine app)
+infra/
+tools/
+samples/
+
+# Misc
+.env
+tokens.json

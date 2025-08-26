@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "winecellar-app"
+version = "0.0.1"
+description = "WineCellar Toga app (starter)"
+requires-python = ">=3.11"
+authors = [{ name = "You" }]
+dependencies = [
+  "toga>=0.5.2,<0.6.0",
+  "briefcase>=0.3.20",
+  "rubicon-objc>=0.5.2; platform_system == 'Darwin'",
+  "httpx>=0.27.0",
+  "pillow>=10.3.0",
+]
+
+[project.scripts]
+winecellar = "winecellar.app:main"
+
+[tool.briefcase]
+project_name = "WineCellar"
+bundle = "com.example"
+version = "0.0.1"
+url = "https://example.com"
+license = { text = "BSD License" }
+author = "Jonathan Fisher"
+author_email = "jfisher94002@gmail.com"
+
+[tool.briefcase.app.winecellar]
+formal_name = "WineCellar"
+description = "WineCellar Toga app (starter)"
+module = "winecellar"           # 👈 make the module explicit
+sources = ["src/winecellar"]    # 👈 point directly at the package dir
+requires = ["toga>=0.5.2,<0.6.0"]
+
+[tool.briefcase.app.winecellar.macOS]
+requires = ["toga-cocoa>=0.5.2,<0.6.0"]
+
+[tool.briefcase.app.winecellar.iOS]
+requires = ["toga-iOS>=0.5.2"]
+
